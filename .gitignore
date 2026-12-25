@@ -18,3 +18,12 @@ artifacts/
 *.route
 *.route.stats
 *.log
+
+# Extension build and run outputs
+*.so
+results/
+benchmarks/
+nangate45/
+*.pkl
+*.npy
+*.npz
