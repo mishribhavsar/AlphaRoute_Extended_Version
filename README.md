@@ -2,6 +2,8 @@
 
 > Copy of the original repository **[Kcbir/AlphaRoute](https://github.com/Kcbir/AlphaRoute)** (maintained by Kabir Murjani), with full commit history. Paper: [arXiv:2607.19768](https://arxiv.org/abs/2607.19768), IEEE ICLAD 2026.
 
+> This is the extended journal version. The conference code below is kept as it is and the new code is in the `extension` folder. See [Extended version](#extended-version).
+
 A global router for VLSI physical design that lets a language model tune the routing penalties instead of hand-coding a fixed schedule.
 
 Global routing decides how every signal net gets a path across a chip's grid of routing cells. The hard part is congestion: too many nets fighting for the same cells. Most routers deal with this using penalty schedules that are fixed up front, but the penalty that actually works depends on what the congestion looks like at each step. AlphaRoute keeps that decision open. It measures the overflow after each pass, asks an LLM what to do about it, and applies the answer only if a knowledge graph says it's within bounds. The LLM never touches wires directly, so the routing stays deterministic and reproducible.
@@ -118,6 +120,98 @@ alpharoute/          The two-tier pipeline
   spatial_llm.py     The LLM macro-loop and knowledge graph
   pipeline.py        Ties the micro and macro loops together
 run_experiments.sh   Runs the ARIANE ablations
+```
+
+## Extended version
+
+This part is about the code of the extended journal version of AlphaRoute. The new code is in the `extension` folder. It is built on top of `router.py` and it does not change any of the files above.
+
+### What is new
+
+1. Maze routing for every ripped net. In the conference code a ripped net goes to the maze search only when its area is 15,000 GCells or less. A larger net goes back to L shapes and an L shape cannot go around a macro block. The extension removes this limit.
+2. Connection level rip-up. Only the congested connections between two pins of a selected net are rerouted. Each connection is searched in the box around its own two pins with a margin of 8 GCells. A GCell that the net already uses adds no capacity, history or present cost for that net, so the connections of one net can share their path.
+3. Dijkstra search in C. It uses the same windows, edge weights and pin order as the Python search.
+4. Slack guard with Elmore delay. After a net is rerouted the delay of each sink is found with the Elmore model and the NanGate45 wire and via parasitics. A sink with positive slack can get slower only by its slack. A sink that already fails can get slower only by `TOL` ps and the paper uses 10 ps. One more ps is added for rounding. If any sink goes over its budget the net goes back to its old route. Pins without a slack in the `.net` file are not checked.
+5. History decay. The stored history is multiplied by gamma before the new overflow is added. Gamma equal to 1 gives the original rule.
+
+### Setup for the extension
+
+You need a C compiler on top of the packages above. Build the C search once.
+
+```bash
+cd extension
+make
+```
+
+### Data for the extension
+
+The extension reads the same ISPD 2025 `.cap` and `.net` files, but it names them by circuit.
+
+| Circuit | Contest files |
+| --- | --- |
+| `ARIANE` | `ariane.cap`, `ariane.net` |
+| `BSG` | `bsg_chip.cap`, `bsg_chip.net` |
+| `NVDLA` | `NV_NVDLA_partition_c.cap`, `NV_NVDLA_partition_c.net` |
+| `mempool_tile` | `mempool_tile_wrap.cap`, `mempool_tile_wrap.net` |
+
+Put them in `data/` as `data/ARIANE.cap` and `data/ARIANE.net` and so on. The slack guard also needs the contest DEF files in `benchmarks/`, for example `benchmarks/ariane/ariane.def`. It also needs the `nangate45` platform folder of [OpenROAD-flow-scripts](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts) with its `setRC.tcl`, `lef` and `lib` files. Each folder can be changed with an environment variable.
+
+| Variable | Default | What it holds |
+| --- | --- | --- |
+| `AR_DATA` | `data/` | `.cap` and `.net` files |
+| `AR_OUT` | `results/` | results and saved start routes |
+| `AR_BENCH` | `benchmarks/` | contest DEF folders |
+| `AR_TECH` | `nangate45/` | NanGate45 platform folder |
+
+### Running the configurations
+
+Run these commands from `extension/`. The first number is the net count and -1 means the complete netlist. The second number is the number of rip-up and reroute passes. The 2,000 net runs in the paper use 10 passes and the complete netlists use 5. The names A9 to A12 follow the ablation in the paper.
+
+```bash
+# A9, whole nets with the area limit of 15,000
+python real.py 2000 10 1 ARIANE,BSG,NVDLA,mempool_tile base
+
+# A10, no area limit
+python study2.py 2000 10 ARIANE,BSG,NVDLA,mempool_tile 0 base
+
+# A11, connection level rip-up
+python conn.py 2000 10 ARIANE,BSG,NVDLA,mempool_tile fix8
+
+# A12, connection level rip-up with the slack guard
+TOL=10 python timed.py 2000 10 ARIANE,BSG,NVDLA,mempool_tile tg
+
+# History decay with gamma of 0.9, 0.7, 0.5 and 0
+python real.py 2000 10 1 ARIANE g0.9,g0.7,g0.5,g0.0
+python study2.py 2000 10 ARIANE 100000 base,g0.9,g0.7,g0.5,g0.0
+
+# Area limit sweep
+python study2.py 2000 10 ARIANE 15000,30000,60000,100000 base
+
+# Complete netlist, A9 and A11
+python full.py ARIANE 5
+
+# Complete netlist, A12
+TOL=10 python timed.py -1 5 ARIANE tg
+```
+
+Each run writes a JSON file to the results folder. It holds the overflow, wirelength and vias after every pass with the time and the number of ripped nets. `legal.py` checks that the rerouted nets stay connected and follow the layer directions. `keep.py` saves the final capacity and history maps for the decay study.
+
+### Extension files
+
+```
+extension/
+  paths.py            Input and output folders
+  fast.py, grid.c     Array based graph build and the C maze search
+  real.py, run.py     Data loading, start routes, policy and history decay
+  attribution.py      SHAP based net scores
+  floor.py, gen.py    Helpers used by run.py
+  study2.py, lim.py   Area limit and policy studies
+  conn.py, conn.c     Connection level rip-up
+  timed.py, tconn.c   Connection level rip-up with the slack guard
+  elmore.py           Elmore delay with the NanGate45 parasitics
+  full.py             Complete netlist runs
+  legal.py, keep.py   Checks and saved maps
+  Makefile            Builds the C search
 ```
 
 ## Authors
