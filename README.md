@@ -1,5 +1,7 @@
 # AlphaRoute
 
+> This version is for submission to the ICLAD 2025/2026 special issue of the Springer journal Design Automation for Embedded Systems. The extended paper is titled *AlphaRoute: Large Language Models as Semantic Optimizers for Timing Aware Global Routing*.
+
 > Copy of the original repository **[Kcbir/AlphaRoute](https://github.com/Kcbir/AlphaRoute)** (maintained by Kabir Murjani), with full commit history. Paper: [arXiv:2607.19768](https://arxiv.org/abs/2607.19768), IEEE ICLAD 2026.
 
 > This is the extended journal version. The conference code below is kept as it is and the new code is in the `extension` folder. See [Extended version](#extended-version).
