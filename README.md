@@ -126,6 +126,10 @@ run_experiments.sh   Runs the ARIANE ablations
 
 The extension is built on top of `router.py`.
 
+The flowchart below is Fig. 1 of the journal paper. The dashed blocks are the steps added in the extended version.
+
+<p align="center"><img src="docs/alpharoute_architecture.png" alt="AlphaRoute architecture" width="420"></p>
+
 ### What is new
 
 - Every ripped net now goes to maze routing. In the conference code a net larger than 15,000 GCells went back to L shapes and an L shape cannot go around a macro block.
