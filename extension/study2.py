@@ -1,4 +1,4 @@
-"""Policy studies with the compiled search. Usage: study2.py N iters circuits limits configs (limit 0 = no limit)"""
+"""Policy studies with the compiled search. Usage study2.py N iters circuits limits configs (limit 0 = no limit)"""
 import sys, os, json, time, numpy as np
 import fast
 fast.maze = fast.cmaze

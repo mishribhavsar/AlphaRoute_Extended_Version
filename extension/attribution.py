@@ -22,7 +22,7 @@ def psi(net_cells, cap):
 
 
 def phi(net_cells, cap):
-    # exact Shapley value: overflow split equally among the users of a cell
+    # exact Shapley value, overflow split equally among the users of a cell
     o = overflow_map(cap)
     d = {}
     for cs in net_cells.values():

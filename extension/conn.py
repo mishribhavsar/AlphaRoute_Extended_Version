@@ -1,5 +1,5 @@
-"""Connection level rip-up. Usage: conn.py N iters circuits modes [pct]
-modes: conn (connection score, growing window), fix8 (window margin stays 8), net (whole net ripped, growing window)"""
+"""Connection level rip-up. Usage conn.py N iters circuits modes [pct]
+modes are conn (connection score, growing window), fix8 (window margin stays 8), net (whole net ripped, growing window)"""
 import sys, os, json, time, ctypes, pickle, numpy as np
 import fast, real, run, router as R
 lib = ctypes.CDLL(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'connlib.so'))

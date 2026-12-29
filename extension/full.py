@@ -1,4 +1,4 @@
-"""Complete netlist of one circuit in one process, with cells kept as flat arrays. Usage: full.py circuit iters"""
+"""Complete netlist of one circuit in one process, with cells kept as flat arrays. Usage full.py circuit iters"""
 import sys, os, json, time, pickle, io, contextlib, numpy as np
 import fast
 fast.maze = fast.cmaze

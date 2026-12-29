@@ -1,5 +1,5 @@
-"""Connection level rip-up with the Elmore slack guard (A12). Usage: timed.py N iters circuits modes [pct]
-modes: tg (guard on, window margin 8). TOL is the extra delay in ps allowed for sinks that already fail."""
+"""Connection level rip-up with the Elmore slack guard (A12). Usage timed.py N iters circuits modes [pct]
+modes are tg (guard on, window margin 8). TOL is the extra delay in ps allowed for sinks that already fail."""
 import sys, os, json, time, ctypes, pickle, numpy as np
 import fast, real, run, router as R
 lib = ctypes.CDLL(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tconnlib.so'))

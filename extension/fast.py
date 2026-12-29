@@ -1,4 +1,4 @@
-"""Array-based graph build for router.py. Same nodes, edges, order and weights."""
+"""Array based graph build for router.py. Same nodes, edges, order and weights."""
 import functools
 import os
 import sys

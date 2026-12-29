@@ -1,4 +1,4 @@
-"""Maze area limit study at 2,000 nets with the compiled search. Usage: lim.py circuits limits iters"""
+"""Maze area limit study at 2,000 nets with the compiled search. Usage lim.py circuits limits iters"""
 import sys, os, json, time, numpy as np
 import fast
 fast.maze = fast.cmaze

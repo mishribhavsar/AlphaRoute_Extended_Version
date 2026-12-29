@@ -132,11 +132,11 @@ The flowchart below is Fig. 1 of the journal paper. The dashed blocks are the st
 
 ### What is new
 
-- Every ripped net now goes to maze routing. In the conference code a net larger than 15,000 GCells went back to L shapes and an L shape cannot go around a macro block.
-- Only the congested connections of a net are rerouted and not the complete net. Each connection is searched in a box around its two pins with a margin of 8 GCells.
-- The Dijkstra search is written in C with the same edge weights and pin order as the Python search.
-- A slack guard checks the delay of each sink with the Elmore model after rerouting. If a sink goes over its slack budget the net goes back to its old route. A sink that already fails timing can get slower only by `TOL` which is 10 ps in the paper. Pins without a slack in the `.net` file are not checked.
-- The old history penalty can be reduced by a factor gamma in every pass. Gamma of 1 gives the original rule.
+* Every ripped net now goes to maze routing. In the conference code a net larger than 15,000 GCells went back to L shapes and an L shape cannot go around a macro block.
+* Only the congested connections of a net are rerouted and not the complete net. Each connection is searched in a box around its two pins with a margin of 8 GCells.
+* The Dijkstra search is written in C with the same edge weights and pin order as the Python search.
+* A slack guard checks the delay of each sink with the Elmore model after rerouting. If a sink goes over its slack budget the net goes back to its old route. A sink that already fails timing can get slower only by `TOL` which is 10 ps in the paper. Pins without a slack in the `.net` file are not checked.
+* The old history penalty can be reduced by a factor gamma in every pass. Gamma of 1 gives the original rule.
 
 ### Setup
 

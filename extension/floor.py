@@ -47,7 +47,7 @@ def bound(data, net):
     stat = dict(line=lines(pins, ch, cv), access=float(leaf.sum()))
 
     def rec(y0, y1, x0, x1, loc):
-        # loc: nets with a pin in the tile, flag = also has a pin outside
+        # loc = nets with a pin in the tile, flag = also has a pin outside
         if not loc:
             return 0.0
         if y1 - y0 == 1 and x1 - x0 == 1:

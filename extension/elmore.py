@@ -4,7 +4,7 @@ from collections import deque
 import numpy as np
 
 from paths import TECH
-# set_layer_rc of OpenROAD's nangate45 platform: kohm/um and fF/um (liberty units)
+# set_layer_rc of OpenROAD's nangate45 platform, kohm/um and fF/um (liberty units)
 RW = {k: (float(v[0]), float(v[1])) for k, v in
       ((l.split()[2], (l.split()[4], l.split()[6])) for l in open(f'{TECH}/setRC.tcl') if l.startswith('set_layer_rc -layer'))}
 
@@ -20,7 +20,7 @@ def via_r():
 
 
 def lib_pins(paths):
-    """cell -> pin or bus -> (direction, capacitance in fF)"""
+    """direction and capacitance (fF) of each pin or bus of each cell"""
     out = {}
     for p in paths:
         cell = pin = None; dirn = cap = None; depth = 0; pdepth = None
@@ -43,7 +43,7 @@ def lib_pins(paths):
 
 
 def masters(path, insts):
-    """instance -> master from the DEF components"""
+    """master of each instance from the DEF components"""
     out = {}
     with (gzip.open(path, 'rt', errors='replace') if path.endswith('.gz') else open(path, errors='replace')) as f:
         on = False

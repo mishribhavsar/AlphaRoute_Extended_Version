@@ -23,7 +23,7 @@ class Policy(run.Policy):
         super().update_history(cap)
 
 
-# name: (selection, rip-up pct, dropped part, maze, decay)
+# name = (selection, rip-up pct, dropped part, maze, decay)
 CFG = {'base': ('psi', 20, None, True, 1.0)}
 CFG.update({f'g{g}': ('psi', 20, None, True, g) for g in (0.95, 0.9, 0.8, 0.7, 0.5, 0.3, 0.0)})
 CFG.update({s: (s, 20, None, True, 1.0) for s in ('phi', 'cover', 'switch')})

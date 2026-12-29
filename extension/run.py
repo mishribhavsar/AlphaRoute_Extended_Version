@@ -56,7 +56,7 @@ def pick(sel, cells, cap, orig, s, k):
     return sel, f[sel]()
 
 
-# name: (selection, rip-up pct, dropped part, maze)
+# name = (selection, rip-up pct, dropped part, maze)
 CFG = {f'{s}_{p}': (s, p, None, True) for s in ('random', 'psi', 'phi', 'cover', 'fill', 'switch', 'dyn') for p in (20,)}
 CFG.update({f'{s}_{p}': (s, p, None, True) for s in ('psi', 'cover') for p in (10, 30)})
 CFG.update({'no_' + d: ('psi', 20, d, True) for d in

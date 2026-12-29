@@ -33,7 +33,7 @@ def make(kind, seed, S=96, L=10, nets=6000, base=5):
             c = r.uniform(0, S, 2)
         sp = min(S * 0.45, r.lognormal(1.4, 0.75))
         if r.random() < 0.02:
-            sp = r.uniform(0.3, 0.5) * S  # long nets, L-routed at first
+            sp = r.uniform(0.3, 0.5) * S  # long nets, L routed at first
         m = int(r.choice([2, 3, 4, 5], p=[.6, .2, .12, .08]))
         P = []
         while len(P) < m:
