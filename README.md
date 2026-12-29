@@ -235,7 +235,7 @@ If AlphaRoute is useful in your work:
 @inproceedings{murjani2026alpharoute,
       title={AlphaRoute: Large Language Models as Semantic Optimizers for Multi-Objective Routing}, 
       author={Murjani, Kabir and Bhavsar, Mishri and Patel, Manish I. and Talukdar, Jonti},
-      conference = {2026 IEEE International Conference on LLM-Aided Design, 2026, Stanford University, Stanford, CA, USA}
+      booktitle = {2026 IEEE International Conference on LLM-Aided Design, 2026, Stanford University, Stanford, CA, USA},
       year={2026},
       eprint={2607.19768},
       archivePrefix={arXiv},
